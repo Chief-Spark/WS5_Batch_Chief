@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1015" viewBox="0 0 1120 1015" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#222">
+  <title>Producto Validación (PP1001000007): de la 245 hasta la estandarización en EMR Serverless</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .proceso { fill: #ffffff; stroke: #333333; stroke-width: 1.2; }
+      .bucket { fill: #e8f0fb; stroke: #6b8fc7; stroke-width: 1.2; }
+      .otro { fill: #fdf3e1; stroke: #d4a24c; stroke-width: 1.2; }
+      .nuevo { fill: #e9f6ec; stroke: #3c8d50; stroke-width: 1.4; }
+      .grupo { fill: #f7f7f7; stroke: #9a9a9a; stroke-width: 1; }
+      .grupo-nuevo { fill: #f3faf4; stroke: #3c8d50; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .contenedor { fill: none; stroke: #555555; stroke-width: 1.2; }
+      .pendiente { fill: #ffffff; stroke: #888888; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .linea { stroke: #444444; stroke-width: 1.3; fill: none; marker-end: url(#flecha); }
+      .linea-punteada { stroke: #888888; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; marker-end: url(#flecha); }
+      .titulo { font-size: 18px; font-weight: 600; fill: #1f4e8c; }
+      .seccion { font-size: 13px; font-weight: 600; fill: #1f4e8c; }
+      .grupo-titulo { font-size: 12.5px; font-weight: 600; fill: #333333; }
+      .b { font-weight: 600; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 11px; }
+      .etiqueta { font-size: 10.5px; fill: #555555; }
+      .nota { font-size: 11px; fill: #555555; }
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="titulo">Producto Validación (PP1001000007): de la 245 hasta la estandarización en EMR Serverless</text>
+
+  <!-- IDA: llegada de archivos -->
+  <text x="20" y="58" class="seccion">Llegada de archivos (ya funciona)</text>
+
+  <rect x="20" y="70" width="170" height="80" rx="12" class="bucket"/>
+  <text x="105" y="92" text-anchor="middle" class="b">Directorio en</text>
+  <text x="105" y="108" text-anchor="middle" class="b">la máquina 245</text>
+  <text x="105" y="126" text-anchor="middle" class="mono">.prn .PAR</text>
+  <text x="105" y="141" text-anchor="middle" class="mono">.BASEENTRADA .yaml</text>
+
+  <rect x="245" y="70" width="170" height="80" rx="12" class="bucket"/>
+  <text x="330" y="104" text-anchor="middle" class="b">S3 Hybrid Transfer</text>
+  <text x="330" y="124" text-anchor="middle" class="mono">PP1001000007/Originales/</text>
+
+  <rect x="470" y="70" width="170" height="80" rx="12" class="bucket"/>
+  <text x="555" y="104" text-anchor="middle" class="b">S3 source</text>
+  <text x="555" y="124" text-anchor="middle" class="mono">PP1001000007/</text>
+
+  <rect x="695" y="70" width="170" height="80" class="otro"/>
+  <text x="780" y="98" text-anchor="middle" class="b">PESVNO</text>
+  <text x="780" y="116" text-anchor="middle">valida identidad</text>
+  <text x="780" y="134" text-anchor="middle">escribe .val y .inc</text>
+
+  <rect x="920" y="70" width="170" height="80" class="proceso"/>
+  <text x="1005" y="98" text-anchor="middle" class="b">Framework Batch</text>
+  <text x="1005" y="116" text-anchor="middle">valida obligatorios y</text>
+  <text x="1005" y="134" text-anchor="middle">arma la SF hija</text>
+
+  <line x1="190" y1="110" x2="243" y2="110" class="linea"/>
+  <text x="217" y="102" text-anchor="middle" class="etiqueta">DataSync</text>
+  <line x1="415" y1="110" x2="468" y2="110" class="linea"/>
+  <text x="442" y="102" text-anchor="middle" class="etiqueta">Kiro</text>
+  <line x1="640" y1="110" x2="693" y2="110" class="linea"/>
+  <text x="667" y="102" text-anchor="middle" class="etiqueta">.yaml</text>
+  <text x="667" y="126" text-anchor="middle" class="etiqueta">(dispara)</text>
+  <line x1="865" y1="110" x2="918" y2="110" class="linea"/>
+  <text x="892" y="102" text-anchor="middle" class="etiqueta">.val</text>
+  <text x="892" y="126" text-anchor="middle" class="etiqueta">(dispara)</text>
+
+  <path d="M1005,150 L1005,175 L420,175 L420,193" class="linea"/>
+  <text x="712" y="169" text-anchor="middle" class="etiqueta">crea y ejecuta</text>
+
+  <!-- Step Function hija -->
+  <rect x="20" y="195" width="800" height="745" rx="6" class="contenedor"/>
+  <text x="35" y="218" class="seccion">Step Function hija de PP1001000007</text>
+
+  <!-- Nivel 1 -->
+  <rect x="35" y="232" width="770" height="110" rx="6" class="grupo"/>
+  <text x="50" y="252" class="grupo-titulo">Nivel 1 · cargas en paralelo (SP existentes)</text>
+
+  <rect x="50" y="265" width="220" height="62" class="proceso"/>
+  <text x="160" y="290" text-anchor="middle" class="mono b">sp_cargar_validos</text>
+  <text x="160" y="310" text-anchor="middle">→ tabla _val (universo)</text>
+
+  <rect x="310" y="265" width="220" height="62" class="proceso"/>
+  <text x="420" y="290" text-anchor="middle" class="mono b">sp_cargar_inc</text>
+  <text x="420" y="310" text-anchor="middle">→ tabla _inc</text>
+
+  <rect x="570" y="265" width="220" height="62" class="proceso"/>
+  <text x="680" y="290" text-anchor="middle" class="mono b">sp_cargar_par</text>
+  <text x="680" y="310" text-anchor="middle">→ tabla _par</text>
+
+  <line x1="420" y1="342" x2="420" y2="370" class="linea"/>
+
+  <!-- Nivel 2: SP nuevo -->
+  <rect x="35" y="372" width="770" height="330" rx="6" class="grupo-nuevo"/>
+  <text x="50" y="394" class="grupo-titulo">Nivel 2 · SP NUEVO <tspan class="mono">bdm_datos.sp_cargar_baseentrada_validacion</tspan></text>
+
+  <rect x="50" y="410" width="740" height="60" class="nuevo"/>
+  <text x="420" y="434" text-anchor="middle" class="b">1. COPY del .BASEENTRADA (10 columnas, separador ;)</text>
+  <text x="420" y="455" text-anchor="middle" class="mono">tipo_id, numero_id, direccion, ciudad, depto, telefono, depto_tel, ciudad_tel, celular, email</text>
+
+  <line x1="420" y1="470" x2="420" y2="483" class="linea"/>
+
+  <rect x="50" y="485" width="740" height="60" class="nuevo"/>
+  <text x="420" y="509" text-anchor="middle" class="b">2. Valida el documento (mismas reglas BTEQ del SP genérico)</text>
+  <text x="420" y="530" text-anchor="middle">→ tabla _BASEENTRADA (con id_registro fijo) y tabla _BASEENTRADA_INC</text>
+
+  <line x1="420" y1="545" x2="420" y2="558" class="linea"/>
+
+  <rect x="50" y="560" width="740" height="60" class="nuevo"/>
+  <text x="420" y="584" text-anchor="middle" class="b">3. Cruce con la tabla _val</text>
+  <text x="420" y="605" text-anchor="middle">por tipo_id + numero_id normalizados: solo el universo del .val sigue adelante</text>
+
+  <line x1="420" y1="620" x2="420" y2="633" class="linea"/>
+
+  <rect x="50" y="635" width="740" height="60" class="nuevo"/>
+  <text x="420" y="659" text-anchor="middle" class="b">4. UNLOAD … FORMAT PARQUET</text>
+  <text x="420" y="680" text-anchor="middle" class="mono">id_registro, direccion, ciudad, depto</text>
+
+  <line x1="420" y1="702" x2="420" y2="728" class="linea"/>
+
+  <!-- Nivel 3: EMR -->
+  <rect x="35" y="730" width="770" height="195" rx="6" class="grupo"/>
+  <text x="50" y="752" class="grupo-titulo">Nivel 3 · paso <tspan class="mono">tipo: emr</tspan> (destino CONTACTDATASTDR)</text>
+
+  <rect x="50" y="770" width="350" height="140" class="proceso"/>
+  <text x="225" y="805" text-anchor="middle" class="b">Step Function asume el rol</text>
+  <text x="225" y="825" text-anchor="middle">cross-account (Credentials.RoleArn)</text>
+  <text x="225" y="850" text-anchor="middle" class="mono">startJobRun.sync</text>
+  <text x="225" y="870" text-anchor="middle">en la cuenta del EMR</text>
+
+  <line x1="400" y1="840" x2="438" y2="840" class="linea"/>
+
+  <rect x="440" y="770" width="350" height="140" class="nuevo"/>
+  <text x="615" y="796" text-anchor="middle" class="b">Script PySpark (nuevo)</text>
+  <text x="615" y="816" text-anchor="middle">lee el Parquet y llama, fila por fila, a</text>
+  <text x="615" y="838" text-anchor="middle" class="mono">java_method(SimpleAddressProcessor.</text>
+  <text x="615" y="854" text-anchor="middle" class="mono">standardizeRawToLocationJson)</text>
+  <text x="615" y="878" text-anchor="middle">escribe Parquet (overwrite, seguro</text>
+  <text x="615" y="894" text-anchor="middle">ante reintentos)</text>
+
+  <!-- Buckets de intercambio -->
+  <rect x="850" y="625" width="250" height="80" rx="12" class="bucket"/>
+  <text x="975" y="650" text-anchor="middle" class="b">S3 result-repository</text>
+  <text x="975" y="670" text-anchor="middle" class="mono">emrTemp/PP1001000007/</text>
+  <text x="975" y="688" text-anchor="middle" class="mono">&lt;package_id&gt;/entrada/</text>
+
+  <line x1="790" y1="665" x2="848" y2="665" class="linea"/>
+  <text x="820" y="657" text-anchor="middle" class="etiqueta">escribe</text>
+
+  <path d="M975,705 L975,760 L615,760 L615,768" class="linea"/>
+  <text x="990" y="738" class="etiqueta">lee</text>
+
+  <rect x="850" y="790" width="250" height="110" rx="12" class="bucket"/>
+  <text x="975" y="814" text-anchor="middle" class="b">S3 result-repository</text>
+  <text x="975" y="834" text-anchor="middle" class="mono">emrTemp/PP1001000007/</text>
+  <text x="975" y="852" text-anchor="middle" class="mono">&lt;package_id&gt;/salida/</text>
+  <text x="975" y="872" text-anchor="middle">id_registro + dirección estandarizada,</text>
+  <text x="975" y="888" text-anchor="middle">score, municipio, depto, DANE</text>
+
+  <line x1="790" y1="850" x2="848" y2="850" class="linea"/>
+  <text x="820" y="842" text-anchor="middle" class="etiqueta">escribe</text>
+
+  <line x1="975" y1="900" x2="975" y2="923" class="linea-punteada"/>
+  <rect x="850" y="925" width="250" height="55" class="pendiente"/>
+  <text x="975" y="947" text-anchor="middle" class="b">Siguiente etapa (fuera de alcance)</text>
+  <text x="975" y="966" text-anchor="middle">COPY a Redshift → comparación → Excel</text>
+
+  <!-- Leyenda -->
+  <rect x="20" y="958" width="22" height="14" class="proceso"/>
+  <text x="48" y="969">Proceso</text>
+  <rect x="115" y="958" width="22" height="14" rx="4" class="bucket"/>
+  <text x="143" y="969">Directorio / bucket</text>
+  <rect x="270" y="958" width="22" height="14" class="otro"/>
+  <text x="298" y="969">De otro equipo</text>
+  <rect x="405" y="958" width="22" height="14" class="nuevo"/>
+  <text x="433" y="969">Nuevo (por construir)</text>
+  <rect x="580" y="958" width="22" height="14" class="pendiente"/>
+  <text x="608" y="969">Fuera de este alcance</text>
+
+  <text x="20" y="995" class="nota">El nivel 2 va después del nivel 1 porque cruza con la tabla _val, que crea sp_cargar_validos (los SP de un mismo nivel corren en paralelo).</text>
+  <text x="20" y="1010" class="nota">El bucket result-repository ya autoriza al rol del EMR (cross-account); infraestructura debe dar al rol BURoleForEMRServerless_SPLatam permisos de S3 y KMS en su propia policy.</text>
+</svg>
